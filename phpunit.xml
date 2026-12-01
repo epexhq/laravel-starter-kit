@@ -23,6 +23,7 @@
         <server name="APP_CONFIG_CACHE" value="bootstrap/cache/config.testing.php"/>
         <server name="APP_ENV" value="testing"/>
         <server name="APP_EVENTS_CACHE" value="bootstrap/cache/events.testing.php"/>
+        <server name="APP_MAINTENANCE_DRIVER" value="array"/>
         <server name="APP_ROUTES_CACHE" value="bootstrap/cache/routes.testing.php"/>
         <server name="BROADCAST_CONNECTION" value="null"/>
         <server name="CACHE_STORE" value="array"/>

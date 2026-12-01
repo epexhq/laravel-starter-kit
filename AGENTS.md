@@ -14,7 +14,7 @@ These rules come from this project's starter kit and take precedence over the ge
 ## Database
 
 - PostgreSQL only. Don't add SQLite or MySQL support, and use PostgreSQL features freely.
-- Tests use the app's database name with `_testing` appended, such as `laravel_testing`, however you run them. `phpunit.xml` sets `APP_ENV=testing`, clears `DB_URL`, ignores a cached config and sets the cache, mail, queue, session, filesystem, broadcasting, search and Nightwatch drivers, over any exported or `.env` value; don't point tests at another database or service.
+- Tests use the app's database name with `_testing` appended, such as `laravel_testing`, however you run them. `phpunit.xml` sets `APP_ENV=testing`, clears `DB_URL`, ignores a cached config and sets the cache, maintenance mode, mail, queue, session, filesystem, broadcasting, search and Nightwatch drivers, over any exported or `.env` value; don't point tests at another database or service.
 
 ## Models
 
