@@ -103,7 +103,7 @@ composer dev
 
 ## Fast tests
 
-- **Database and services:** `phpunit.xml` sets `APP_ENV=testing`, clears `DB_URL` and sets the cache, mail, queue, session, filesystem, broadcasting, search and Nightwatch settings in `$_SERVER`, so they win over your shell and `.env`. It also points `APP_CONFIG_CACHE`, `APP_EVENTS_CACHE` and `APP_ROUTES_CACHE` at files that don't exist, so tests ignore the config, events and routes cached by `php artisan optimize`. Tests therefore run against the app's database name with `_testing` appended (`config/database.php`), such as `laravel_testing`, however you run them: `composer test`, `php artisan test` or `vendor/bin/pest`. In parallel runs each process gets its own `laravel_testing_test_N` copy. `composer setup:test-database` migrates the same database, also ignoring a cached config.
+- **Database and services:** `phpunit.xml` sets `APP_ENV=testing`, clears `DB_URL` and sets the cache, maintenance mode, mail, queue, session, filesystem, broadcasting, search and Nightwatch settings in `$_SERVER`, so they win over your shell and `.env`. It also points `APP_CONFIG_CACHE`, `APP_EVENTS_CACHE` and `APP_ROUTES_CACHE` at files that don't exist, so tests ignore the config, events and routes cached by `php artisan optimize`. Tests therefore run against the app's database name with `_testing` appended (`config/database.php`), such as `laravel_testing`, however you run them: `composer test`, `php artisan test` or `vendor/bin/pest`. In parallel runs each process gets its own `laravel_testing_test_N` copy. `composer setup:test-database` migrates the same database, also ignoring a cached config.
 - **No frontend build needed:** `tests/TestCase.php` calls `withoutVite()`, so the tests pass without `npm run build`.
 - **Parallel:** `composer test` runs `pest --parallel`, one process per CPU core.
 - **Test location:** `phpunit.xml` runs every `*Test.php` file under `tests/`, including unit tests made with `php artisan make:test --unit`.
@@ -330,6 +330,8 @@ In production, `AppServiceProvider` refuses `migrate:fresh`, `migrate:refresh`, 
 - **Scheduler:** turn on **Scheduler** on the App cluster. Use `->onOneServer()` on tasks that must run once when the cluster has more than one replica.
 
 Cloud's startup and readiness health checks use the `/up` route from `bootstrap/app.php`. `AppServiceProvider` makes it fail when the database, the cache store or the session store is unreachable.
+
+Maintenance mode (`php artisan down`) is kept in the database's `cache` table (`APP_MAINTENANCE_DRIVER=cache`, `APP_MAINTENANCE_STORE=database` in `config/app.php`), so it applies to every replica and survives deploys, `php artisan cache:clear` and Valkey evictions. `/up` stays up during maintenance.
 
 **Environment variables** to add yourself, as custom variables or linked secrets:
 
